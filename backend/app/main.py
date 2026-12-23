@@ -1,0 +1,56 @@
+
+from fastapi import FastAPI
+from sqlalchemy import text
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.app.core.database import engine
+from backend.app.api.project import router as project_router
+
+
+app = FastAPI(
+    title="SiteLink API",
+    description="AI-powered Construction Site Management Platform",
+    version="1.0.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# Register API routers
+app.include_router(project_router, prefix="/api/v1")
+
+
+@app.get("/")
+def root():
+    return {
+        "application": "SiteLink",
+        "message": "Construction Management API",
+        "status": "running",
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "service": "SiteLink API",
+    }
+
+
+@app.get("/health/db")
+def database_health():
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 1"))
+
+    return {
+        "status": "connected",
+        "database": "PostgreSQL",
+    }

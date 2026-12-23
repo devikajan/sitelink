@@ -1,0 +1,112 @@
+
+@import "tailwindcss";
+
+/* =====================================
+   SITELINK DESIGN SYSTEM
+===================================== */
+
+:root {
+  /* Brand colours */
+  --navy: #142B45;
+  --navy-light: #263B53;
+  --orange: #C96A2B;
+--orange-hover: #AD5520;
+
+  /* Interface colours */
+  --background: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-secondary: #F8FAFC;
+
+  /* Text colours */
+  --foreground: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+
+  /* Borders */
+  --border: #E2E8F0;
+
+  /* Status colours */
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #C27803;
+  --warning-bg: #FEF3C7;
+  --danger: #DC2626;
+  --danger-bg: #FEE2E2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =====================================
+   BASE STYLES
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================
+   INTERACTIVE ELEMENTS
+===================================== */
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #F28C28;
+  color: #FFFFFF;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
