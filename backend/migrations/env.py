@@ -10,6 +10,7 @@ from backend.app.core.database import Base
 
 # Import models so SQLAlchemy registers them with Base.metadata
 from backend.app.models.project import Project
+from backend.app.models.site import Site
 
 
 config = context.config
