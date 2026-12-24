@@ -370,4 +370,129 @@ All application endpoints use the `/api/v1` prefix.
 
 ### Materials
 
-| Method | Endpoint
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/materials/` | Retrieve materials |
+| POST | `/materials/` | Create a material |
+| GET | `/materials/{material_id}` | Retrieve material details |
+| PATCH | `/materials/{material_id}` | Update a material |
+| DELETE | `/materials/{material_id}` | Delete a material |
+
+The Schedule currently uses task data from the Tasks API.
+
+API documentation is available through FastAPI Swagger UI at `/docs`.
+
+---
+
+## Database
+
+SiteLink uses PostgreSQL as its relational database and SQLAlchemy as its ORM.
+
+The current database models cover:
+
+- Projects
+- Sites
+- Tasks
+- Employees
+- Materials
+
+Database schema changes are managed through Alembic migrations.
+
+Each model has its corresponding validation schemas and service-layer operations.
+
+---
+
+## Design System
+
+SiteLink uses a professional visual identity designed around clarity, reliability and usability.
+
+| Element | Colour | Hex |
+|---|---|---|
+| Primary | Deep Navy | `#142B45` |
+| Secondary | Navy | `#263B53` |
+| Accent | Burnt Orange | `#C96A2B` |
+| Accent Hover | Dark Burnt Orange | `#AD5520` |
+| Background | Light Grey | `#F4F6F8` |
+| Cards | White | `#FFFFFF` |
+
+The interface follows a light dashboard design with responsive layouts, clear visual hierarchy and consistent navigation.
+
+---
+
+## Development Roadmap
+
+### Completed
+
+- [x] GitHub repository and project structure.
+- [x] Next.js frontend initialization.
+- [x] FastAPI backend initialization.
+- [x] PostgreSQL database connection.
+- [x] SQLAlchemy database configuration.
+- [x] Alembic migration setup.
+- [x] Projects database model and CRUD API.
+- [x] Sites database model and CRUD API.
+- [x] Tasks database model and CRUD API.
+- [x] Employees database model and CRUD API.
+- [x] Materials database model and CRUD API.
+- [x] Executive dashboard.
+- [x] Projects management interface.
+- [x] Sites management interface.
+- [x] Tasks management interface.
+- [x] Calendar-based schedule.
+- [x] Workforce management interface.
+- [x] Materials directory.
+- [x] Add Material interface.
+- [x] Frontend and backend API integration for implemented modules.
+
+### In Progress
+
+- [ ] Material details and edit pages.
+- [ ] Materials loading performance improvements.
+- [ ] Inventory quantity and movement tracking.
+- [ ] Workforce attendance management.
+- [ ] Dashboard enhancements.
+
+### Planned
+
+- [ ] Finance and expense management.
+- [ ] Safety and inspection management.
+- [ ] Document management.
+- [ ] Supplier management.
+- [ ] Authentication and role-based access control.
+- [ ] AI-powered analytics and insights.
+- [ ] Automated testing.
+- [ ] Production deployment.
+
+---
+
+## Project Status
+
+**Currently in active development.**
+
+The initial application foundation has been established, including the frontend, backend, PostgreSQL database integration and CRUD functionality for the Projects, Sites, Tasks, Employees and Materials modules.
+
+The executive dashboard and calendar-based schedule are also implemented.
+
+Further development is focused on completing the existing modules, expanding construction-specific functionality and introducing intelligent analytics.
+
+Features identified as planned or in progress are not yet production-ready.
+
+---
+
+## Vision
+
+SiteLink aims to make construction project management more connected, transparent and intelligent.
+
+By bringing project operations, workforce coordination, resource management and AI-driven insights into one platform, SiteLink seeks to help construction organizations make better-informed decisions and manage projects more effectively.
+
+---
+
+## Author
+
+**Devika Janardhanan**
+
+GitHub: [@devikajan](https://github.com/devikajan)
+
+---
+
+*SiteLink — Connect. Manage. Build.*
