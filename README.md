@@ -1,79 +1,109 @@
-
 # SiteLink
+
 ### Connect. Manage. Build.
 
 **SiteLink** is an AI-powered construction site management platform designed to bring construction projects, site operations, workforce coordination, materials, finances and project intelligence into one centralized workspace.
 
-It aims to simplify construction management by connecting project stakeholders with real-time operational information and intelligent insights.
+It aims to simplify construction management by connecting project stakeholders with operational information, improving visibility and enabling data-driven decision-making.
 
 ---
 
 ## Overview
 
-Construction projects involve multiple teams, sites, resources and activities that need to work together efficiently.
+Construction projects involve multiple teams, sites, resources and activities that must work together efficiently.
 
-SiteLink aims to address these challenges through a centralized digital platform that helps construction organizations:
+SiteLink is being developed to address these challenges through a centralized digital platform that helps construction organizations:
 
 - Manage multiple construction projects and sites.
-- Monitor project progress and milestones.
-- Coordinate workers, contractors and site activities.
-- Track construction materials and inventory.
-- Monitor project budgets and expenses.
+- Monitor project progress, tasks and schedules.
+- Coordinate employees and site operations.
+- Maintain construction material records.
+- Track project budgets and expenses.
 - Manage safety inspections and documentation.
 - Generate AI-powered operational insights.
 - Improve project visibility and decision-making.
 
-SiteLink is being developed as a modular, scalable web application with a responsive interface.
+SiteLink follows a modular monolithic architecture with a responsive web interface and a centralized backend.
 
 ---
 
 ## Key Features
 
 ### 1. Executive Dashboard
+
 - Centralized project overview.
-- Active project and site summaries.
-- Workforce and task statistics.
-- Project progress monitoring.
-- Operational activity overview.
+- Total and active project statistics.
+- Site summaries.
+- Project progress overview.
+- Recent operational activity.
+- Quick navigation to management modules.
 
 ### 2. Project Management
-- Create and manage construction projects.
+
+- Create, view, update and delete projects.
 - Maintain project information and locations.
 - Track project status and completion percentage.
-- Manage project schedules and budgets.
+- Record project budgets and timelines.
+- View individual project details.
 
 ### 3. Site Management
-- Organize construction sites.
-- Monitor daily site activities.
-- Record construction progress.
-- Maintain site-level operational information.
 
-### 4. Workforce Management
-- Employee and contractor records.
-- Workforce coordination.
-- Attendance management.
-- Task allocation.
+- Create and manage construction sites.
+- Associate sites with projects.
+- Maintain site addresses and contact information.
+- Assign site managers.
+- Track site status.
 
-### 5. Materials and Inventory
-- Construction material records.
-- Inventory monitoring.
-- Material requests.
-- Supplier coordination.
+### 4. Task and Schedule Management
 
-### 6. Finance Management
+- Create and assign project tasks.
+- Associate tasks with projects and sites.
+- Set priorities and due dates.
+- Track task statuses.
+- View tasks through a calendar-based schedule.
+- Monitor overdue and upcoming tasks.
+
+### 5. Workforce Management
+
+- Maintain employee records.
+- Store employee contact and employment information.
+- Associate employees with projects and sites.
+- Manage employment types and employee status.
+- View and update individual employee profiles.
+
+### 6. Materials Management
+
+- Maintain a centralized construction materials directory.
+- Store material codes, categories and units.
+- Record unit costs.
+- Configure material reorder levels.
+- Manage active and inactive material records.
+
+Inventory quantities, material movements and supplier coordination are planned for future development.
+
+### 7. Finance Management
+
+Planned capabilities:
+
 - Project budgets.
 - Expense tracking.
 - Invoice management.
 - Financial summaries.
+- Budget variance analysis.
 
-### 7. Safety and Inspections
+### 8. Safety and Inspections
+
+Planned capabilities:
+
 - Safety inspection records.
 - Site compliance monitoring.
 - Incident reporting.
 - Inspection tracking.
 
-### 8. AI-Powered Intelligence
-Planned intelligent capabilities include:
+### 9. AI-Powered Intelligence
+
+Planned intelligent capabilities:
+
 - Construction progress summaries.
 - Project delay risk analysis.
 - Budget and cost insights.
@@ -84,36 +114,28 @@ Planned intelligent capabilities include:
 
 ## Technology Stack
 
-### Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Lucide React
-
-### Backend
-- Python
-- FastAPI
-- SQLAlchemy
-- Pydantic
-
-### Database
-- PostgreSQL
-- Alembic
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Icons | Lucide React |
+| Backend | Python, FastAPI |
+| ORM | SQLAlchemy |
+| Validation | Pydantic |
+| Database | PostgreSQL |
+| Migrations | Alembic |
+| Containerization | Docker |
+| Version Control | Git and GitHub |
 
 ### AI and Analytics
-Planned:
+
+Planned technologies:
+
 - Python
 - Scikit-learn
 - XGBoost
 - SHAP
 - Large Language Model integration
-
-### Development Tools
-- Visual Studio Code
-- Git and GitHub
-- Docker
-- npm
 
 ---
 
@@ -122,27 +144,27 @@ Planned:
 SiteLink follows a modular monolithic architecture.
 
 ```text
-                    SITELINK
-                       |
-          +------------+------------+
-          |                         |
-      FRONTEND                   BACKEND
-          |                         |
-       Next.js                   FastAPI
-       React                       |
-       TypeScript           +------+------+
-       Tailwind CSS         |             |
-                         API Layer    Services
+                       SITELINK
+                           |
+              +------------+------------+
+              |                         |
+          FRONTEND                   BACKEND
+              |                         |
+           Next.js                  FastAPI
+           React                       |
+         TypeScript              API Layer
+       Tailwind CSS                   |
+                                  Services
                                       |
                                   SQLAlchemy
                                       |
                                   PostgreSQL
                                       |
-                                Alembic
-                                Migrations
+                                    Alembic
+                                   Migrations
 ```
 
-The architecture separates the frontend, API layer, business logic and database access to support maintainability and future expansion.
+The application separates frontend components, API endpoints, business logic and database access to support maintainability and future expansion.
 
 ---
 
@@ -153,9 +175,19 @@ sitelink/
 │
 ├── frontend/
 │   ├── app/
-│   │   ├── layout.tsx
+│   │   ├── projects/
+│   │   ├── sites/
+│   │   ├── tasks/
+│   │   ├── schedule/
+│   │   ├── workforce/
+│   │   ├── materials/
 │   │   ├── page.tsx
+│   │   ├── layout.tsx
 │   │   └── globals.css
+│   │
+│   ├── lib/
+│   │   └── api.ts
+│   │
 │   ├── public/
 │   ├── package.json
 │   └── .env.local
@@ -163,21 +195,23 @@ sitelink/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
-│   │   │   └── project.py
+│   │   │   ├── project.py
+│   │   │   ├── site.py
+│   │   │   ├── task.py
+│   │   │   ├── employee.py
+│   │   │   └── materials.py
+│   │   │
 │   │   ├── core/
 │   │   │   ├── config.py
 │   │   │   └── database.py
+│   │   │
 │   │   ├── models/
-│   │   │   └── project.py
 │   │   ├── schemas/
-│   │   │   └── project.py
 │   │   ├── services/
-│   │   │   └── project_service.py
 │   │   └── main.py
 │   │
 │   ├── migrations/
-│   │   ├── versions/
-│   │   └── env.py
+│   │   └── versions/
 │   │
 │   └── requirements.txt
 │
@@ -185,6 +219,7 @@ sitelink/
 ├── infrastructure/
 ├── docs/
 ├── docker-compose.yml
+├── alembic.ini
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -196,47 +231,49 @@ sitelink/
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Install the following tools:
 
 - Node.js
 - npm
 - Python 3.11+
-- PostgreSQL 16
+- PostgreSQL
 - Git
-- Docker Desktop (if using the provided Docker configuration)
+- Docker Desktop
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/devikajan/sitelink.git
 cd sitelink
 ```
 
-### 2. Configure the environment
+### 2. Configure Environment Variables
 
-Create a local environment file:
+Create the root environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Update the database credentials in `.env`.
+Configure the database credentials in `.env`.
 
-For the frontend, create `frontend/.env.local`:
+Create `frontend/.env.local`:
 
 ```env
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1
 ```
 
+Do not commit actual environment files or database credentials.
+
 ### 3. Start PostgreSQL
 
-If using Docker Compose:
+Start the PostgreSQL service using Docker Compose:
 
 ```bash
 docker compose up -d db
 ```
 
-### 4. Set up the backend
+### 4. Set Up the Backend
 
 Create and activate a virtual environment:
 
@@ -254,7 +291,7 @@ pip install -r backend/requirements.txt
 Apply database migrations:
 
 ```bash
-alembic upgrade head
+alembic -c alembic.ini upgrade head
 ```
 
 Start the FastAPI server:
@@ -265,17 +302,13 @@ uvicorn backend.app.main:app --reload
 
 Backend URL:
 
-```text
-http://127.0.0.1:8000
-```
+`http://127.0.0.1:8000`
 
 Interactive API documentation:
 
-```text
-http://127.0.0.1:8000/docs
-```
+`http://127.0.0.1:8000/docs`
 
-### 5. Set up the frontend
+### 5. Set Up the Frontend
 
 Open another terminal:
 
@@ -287,120 +320,54 @@ npm run dev
 
 Frontend URL:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 ---
 
 ## API Endpoints
 
-The initial Projects API provides the following endpoints:
+All application endpoints use the `/api/v1` prefix.
+
+### Projects
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/v1/projects/` | Create a project |
-| GET | `/api/v1/projects/` | Retrieve projects |
-| GET | `/api/v1/projects/{project_id}` | Retrieve project details |
-| PATCH | `/api/v1/projects/{project_id}` | Update a project |
-| DELETE | `/api/v1/projects/{project_id}` | Delete a project |
+| GET | `/projects/` | Retrieve projects |
+| POST | `/projects/` | Create a project |
+| GET | `/projects/{project_id}` | Retrieve project details |
+| PATCH | `/projects/{project_id}` | Update a project |
+| DELETE | `/projects/{project_id}` | Delete a project |
 
-API documentation is available through FastAPI Swagger UI at `/docs`.
+### Sites
 
----
-
-## Database
-
-The initial database implementation includes a `projects` table.
-
-Project records contain:
-
-- Unique project identifier.
-- Project code.
-- Project name and description.
-- Project type.
-- Location.
-- Project status.
-- Start and expected completion dates.
-- Budget.
-- Progress percentage.
-- Creation and update timestamps.
-
-Database schema changes are managed using Alembic migrations.
-
----
-
-## Design System
-
-SiteLink uses a professional visual identity designed around clarity, reliability and usability.
-
-| Element | Colour | Hex |
+| Method | Endpoint | Description |
 |---|---|---|
-| Primary | Deep Navy | `#142B45` |
-| Accent | Burnt Orange | `#C96A2B` |
-| Accent Hover | Dark Burnt Orange | `#AD5520` |
-| Background | Light Grey | `#F4F6F8` |
-| Cards | White | `#FFFFFF` |
+| GET | `/sites/` | Retrieve sites |
+| POST | `/sites/` | Create a site |
+| GET | `/sites/{site_id}` | Retrieve site details |
+| PATCH | `/sites/{site_id}` | Update a site |
+| DELETE | `/sites/{site_id}` | Delete a site |
 
-The interface follows a light dashboard design with responsive layouts and clear visual hierarchy.
+### Tasks
 
----
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/tasks/` | Retrieve tasks |
+| POST | `/tasks/` | Create a task |
+| GET | `/tasks/{task_id}` | Retrieve task details |
+| PATCH | `/tasks/{task_id}` | Update a task |
+| DELETE | `/tasks/{task_id}` | Delete a task |
 
-## Development Roadmap
+### Employees
 
-- [x] Project repository and initial structure.
-- [x] Next.js frontend initialization.
-- [x] FastAPI backend initialization.
-- [x] PostgreSQL database connection.
-- [x] SQLAlchemy database configuration.
-- [x] Project database model.
-- [x] Project validation schemas.
-- [x] Project service layer.
-- [x] Projects REST API.
-- [x] Alembic migration setup.
-- [x] Initial projects table migration.
-- [x] CRUD API testing.
-- [x] Initial SiteLink dashboard UI.
-- [x] Brand colour system.
-- [ ] Frontend and backend API integration.
-- [ ] Functional project management interface.
-- [ ] Site management module.
-- [ ] Workforce and attendance module.
-- [ ] Materials and inventory module.
-- [ ] Finance and expense module.
-- [ ] Safety and inspection module.
-- [ ] Document management module.
-- [ ] Authentication and role-based access control.
-- [ ] AI-powered analytics and insights.
-- [ ] Automated testing.
-- [ ] Production deployment.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/employees/` | Retrieve employees |
+| POST | `/employees/` | Create an employee |
+| GET | `/employees/{employee_id}` | Retrieve employee details |
+| PATCH | `/employees/{employee_id}` | Update an employee |
+| DELETE | `/employees/{employee_id}` | Delete an employee |
 
----
+### Materials
 
-## Project Status
-
-**Currently in active development.**
-
-The initial application foundation and Projects CRUD backend have been implemented and tested. Frontend integration and additional construction management modules are under development.
-
-Features identified as planned are not yet production-ready.
-
----
-
-## Vision
-
-SiteLink aims to make construction project management more connected, transparent and intelligent.
-
-By bringing project operations and AI-driven insights into one platform, SiteLink seeks to help construction teams make better-informed decisions and manage projects more effectively.
-
----
-
-## Author
-
-**Devika Janardhanan**
-
-GitHub: [@devikajan](https://github.com/devikajan)
-
----
-
-*SiteLink — Connect. Manage. Build.*
+| Method | Endpoint
