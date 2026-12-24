@@ -222,3 +222,143 @@ export async function deleteTask(taskId: string): Promise<void> {
 }
 
 
+export interface Employee {
+  id: string;
+  employee_code: string;
+  first_name: string;
+  last_name: string | null;
+  email: string | null;
+  phone: string;
+  job_title: string;
+  department: string | null;
+  employment_type: "permanent" | "contract" | "temporary";
+  project_id: string | null;
+  site_id: string | null;
+  joining_date: string | null;
+  status: "active" | "inactive" | "on_leave";
+  address: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type EmployeeCreate = Omit<
+  Employee,
+  "id" | "created_at" | "updated_at"
+>;
+
+export type EmployeeUpdate = Partial<EmployeeCreate>;
+
+export async function getEmployees(
+  skip = 0,
+  limit = 100
+): Promise<Employee[]> {
+  return apiRequest<Employee[]>(
+    `/employees/?skip=${skip}&limit=${limit}`
+  );
+}
+
+export async function getEmployee(
+  employeeId: string
+): Promise<Employee> {
+  return apiRequest<Employee>(`/employees/${employeeId}`);
+}
+
+export async function getEmployeesByProject(
+  projectId: string
+): Promise<Employee[]> {
+  return apiRequest<Employee[]>(
+    `/employees/project/${projectId}`
+  );
+}
+
+export async function createEmployee(
+  employeeData: EmployeeCreate
+): Promise<Employee> {
+  return apiRequest<Employee>("/employees/", {
+    method: "POST",
+    body: JSON.stringify(employeeData),
+  });
+}
+
+export async function updateEmployee(
+  employeeId: string,
+  employeeData: EmployeeUpdate
+): Promise<Employee> {
+  return apiRequest<Employee>(`/employees/${employeeId}`, {
+    method: "PATCH",
+    body: JSON.stringify(employeeData),
+  });
+}
+
+export async function deleteEmployee(
+  employeeId: string
+): Promise<void> {
+  return apiRequest<void>(`/employees/${employeeId}`, {
+    method: "DELETE",
+  });
+}
+
+
+export interface Material {
+  id: string;
+  material_code: string;
+  name: string;
+  category: string;
+  description: string | null;
+  unit: string;
+  unit_cost: number;
+  reorder_level: number;
+  status: "active" | "inactive";
+  created_at: string;
+  updated_at: string;
+}
+
+export type MaterialCreate = Omit<
+  Material,
+  "id" | "created_at" | "updated_at"
+>;
+
+export type MaterialUpdate = Partial<MaterialCreate>;
+
+
+export async function getMaterials(
+  skip = 0,
+  limit = 100
+): Promise<Material[]> {
+  return apiRequest<Material[]>(
+    `/materials/?skip=${skip}&limit=${limit}`
+  );
+}
+
+export async function getMaterial(
+  materialId: string
+): Promise<Material> {
+  return apiRequest<Material>(`/materials/${materialId}`);
+}
+
+export async function createMaterial(
+  materialData: MaterialCreate
+): Promise<Material> {
+  return apiRequest<Material>("/materials/", {
+    method: "POST",
+    body: JSON.stringify(materialData),
+  });
+}
+
+export async function updateMaterial(
+  materialId: string,
+  materialData: MaterialUpdate
+): Promise<Material> {
+  return apiRequest<Material>(`/materials/${materialId}`, {
+    method: "PATCH",
+    body: JSON.stringify(materialData),
+  });
+}
+
+export async function deleteMaterial(
+  materialId: string
+): Promise<void> {
+  return apiRequest<void>(`/materials/${materialId}`, {
+    method: "DELETE",
+  });
+}
