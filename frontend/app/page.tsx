@@ -27,7 +27,12 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-import { getProjects, type Project } from "@/lib/api";
+import {
+  getProjects,
+  getSites,
+  type Project,
+  type Site,
+} from "@/lib/api";
 
 const navigation = [
   { name: "Overview", icon: LayoutDashboard },
@@ -68,28 +73,33 @@ export default function Home() {
   const [activePage, setActivePage] = useState("Overview");
   const [search, setSearch] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const [projects, setProjects] = useState<Project[]>([]);
+const [projects, setProjects] = useState<Project[]>([]);
+const [sites, setSites] = useState<Site[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const loadProjects = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
+  try {
+    setLoading(true);
+    setError(null);
 
-      const data = await getProjects();
-      setProjects(data);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to load projects."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    const [projectData, siteData] = await Promise.all([
+      getProjects(),
+      getSites(),
+    ]);
+
+    setProjects(projectData);
+    setSites(siteData);
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Unable to load dashboard data."
+    );
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   useEffect(() => {
     loadProjects();
@@ -105,40 +115,48 @@ export default function Home() {
     );
   });
 
-  const stats = [
-    {
-      title: "Total Projects",
-      value: loading ? "..." : String(projects.length).padStart(2, "0"),
-      subtitle: "From project database",
-      icon: FolderKanban,
-      iconColor: "text-blue-600",
-      iconBg: "bg-blue-50",
-    },
-    {
-      title: "Active Sites",
-      value: "—",
-      subtitle: "Site module not connected",
-      icon: HardHat,
-      iconColor: "text-orange-600",
-      iconBg: "bg-orange-50",
-    },
-    {
-      title: "Total Workforce",
-      value: "—",
-      subtitle: "Workforce module not connected",
-      icon: Users,
-      iconColor: "text-violet-600",
-      iconBg: "bg-violet-50",
-    },
-    {
-      title: "Pending Tasks",
-      value: "—",
-      subtitle: "Task module not connected",
-      icon: ClipboardList,
-      iconColor: "text-emerald-600",
-      iconBg: "bg-emerald-50",
-    },
-  ];
+  const activeProjects = projects.filter(
+  (project) => project.status.toLowerCase() === "active"
+).length;
+
+const activeSites = sites.filter(
+  (site) => site.status.toLowerCase() === "active"
+).length;
+
+const stats = [
+  {
+    title: "Total Projects",
+    value: loading ? "..." : String(projects.length).padStart(2, "0"),
+    subtitle: "Registered construction projects",
+    icon: FolderKanban,
+    iconColor: "text-blue-600",
+    iconBg: "bg-blue-50",
+  },
+  {
+    title: "Active Projects",
+    value: loading ? "..." : String(activeProjects).padStart(2, "0"),
+    subtitle: "Currently active projects",
+    icon: CalendarDays,
+    iconColor: "text-orange-600",
+    iconBg: "bg-orange-50",
+  },
+  {
+    title: "Total Sites",
+    value: loading ? "..." : String(sites.length).padStart(2, "0"),
+    subtitle: "Registered construction sites",
+    icon: HardHat,
+    iconColor: "text-violet-600",
+    iconBg: "bg-violet-50",
+  },
+  {
+    title: "Active Sites",
+    value: loading ? "..." : String(activeSites).padStart(2, "0"),
+    subtitle: "Currently operational sites",
+    icon: MapPin,
+    iconColor: "text-emerald-600",
+    iconBg: "bg-emerald-50",
+  },
+];
 
   return (
     <div className="min-h-screen bg-[#F4F6F8] text-slate-800">
