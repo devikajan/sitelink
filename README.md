@@ -2,7 +2,7 @@
 
 ### Connect. Manage. Build.
 
-**SiteLink** is an AI-powered construction site management platform designed to bring construction projects, site operations, workforce coordination, materials, finances and project intelligence into one centralized workspace.
+**SiteLink** is an AI-powered construction site management platform designed to bring construction projects, site operations, workforce coordination, materials, inventory, finances and project intelligence into one centralized workspace.
 
 It aims to simplify construction management by connecting project stakeholders with operational information, improving visibility and enabling data-driven decision-making.
 
@@ -18,6 +18,7 @@ SiteLink is being developed to address these challenges through a centralized di
 - Monitor project progress, tasks and schedules.
 - Coordinate employees and site operations.
 - Maintain construction material records.
+- Track inventory quantities and material movements across sites.
 - Track project budgets and expenses.
 - Manage safety inspections and documentation.
 - Generate AI-powered operational insights.
@@ -78,10 +79,23 @@ SiteLink follows a modular monolithic architecture with a responsive web interfa
 - Record unit costs.
 - Configure material reorder levels.
 - Manage active and inactive material records.
+- View material details and update material information.
 
-Inventory quantities, material movements and supplier coordination are planned for future development.
+### 7. Inventory Management
 
-### 7. Finance Management
+- Maintain inventory quantities for construction materials at individual sites.
+- View stock availability across construction sites.
+- Record stock-in transactions.
+- Record stock-out transactions.
+- Transfer materials between sites.
+- Maintain inventory movement history.
+- Identify low-stock and out-of-stock materials.
+- Display reorder recommendations based on material reorder levels.
+- Prefill restocking forms using reorder recommendations.
+
+Inventory records are maintained separately from the materials directory, allowing the same material to have different stock quantities at different construction sites.
+
+### 8. Finance Management
 
 Planned capabilities:
 
@@ -91,7 +105,7 @@ Planned capabilities:
 - Financial summaries.
 - Budget variance analysis.
 
-### 8. Safety and Inspections
+### 9. Safety and Inspections
 
 Planned capabilities:
 
@@ -100,7 +114,7 @@ Planned capabilities:
 - Incident reporting.
 - Inspection tracking.
 
-### 9. AI-Powered Intelligence
+### 10. AI-Powered Intelligence
 
 Planned intelligent capabilities:
 
@@ -146,15 +160,15 @@ SiteLink follows a modular monolithic architecture.
 ```text
                        SITELINK
                            |
-              +------------+------------+
-              |                         |
-          FRONTEND                   BACKEND
-              |                         |
-           Next.js                  FastAPI
-           React                       |
-         TypeScript              API Layer
-       Tailwind CSS                   |
-                                  Services
+               +-----------+-----------+
+               |                       |
+           FRONTEND                 BACKEND
+               |                       |
+            Next.js                 FastAPI
+            React                      |
+          TypeScript               API Layer
+        Tailwind CSS                  |
+                                   Services
                                       |
                                   SQLAlchemy
                                       |
@@ -181,6 +195,11 @@ sitelink/
 │   │   ├── schedule/
 │   │   ├── workforce/
 │   │   ├── materials/
+│   │   ├── inventory/
+│   │   │   ├── history/
+│   │   │   ├── stock-in/
+│   │   │   ├── stock-out/
+│   │   │   └── transfer/
 │   │   ├── page.tsx
 │   │   ├── layout.tsx
 │   │   └── globals.css
@@ -199,15 +218,20 @@ sitelink/
 │   │   │   ├── site.py
 │   │   │   ├── task.py
 │   │   │   ├── employee.py
-│   │   │   └── materials.py
+│   │   │   ├── materials.py
+│   │   │   └── inventory.py
 │   │   │
 │   │   ├── core/
 │   │   │   ├── config.py
 │   │   │   └── database.py
 │   │   │
 │   │   ├── models/
+│   │   │   ├── inventory.py
+│   │   │   └── inventory_transaction.py
+│   │   │
 │   │   ├── schemas/
 │   │   ├── services/
+│   │   │   └── inventory_service.py
 │   │   └── main.py
 │   │
 │   ├── migrations/
@@ -378,6 +402,17 @@ All application endpoints use the `/api/v1` prefix.
 | PATCH | `/materials/{material_id}` | Update a material |
 | DELETE | `/materials/{material_id}` | Delete a material |
 
+### Inventory
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/inventory/` | Retrieve inventory records |
+| GET | `/inventory/{inventory_id}` | Retrieve an inventory record |
+| POST | `/inventory/stock-in` | Record incoming stock |
+| POST | `/inventory/stock-out` | Record outgoing stock |
+| GET | `/inventory/{inventory_id}/transactions` | Retrieve inventory movement history |
+| POST | `/inventory/transfer` | Transfer stock between sites |
+
 The Schedule currently uses task data from the Tasks API.
 
 API documentation is available through FastAPI Swagger UI at `/docs`.
@@ -395,6 +430,50 @@ The current database models cover:
 - Tasks
 - Employees
 - Materials
+- Inventory
+- Inventory Transactions
+
+### Inventory Data Model
+
+Inventory management uses two separate database models:
+
+**1. Inventory**
+
+Maintains the current stock position of a material at a particular construction site.
+
+Key fields include:
+
+- Material ID
+- Site ID
+- Quantity on hand
+- Reserved quantity
+- Storage location
+- Created and updated timestamps
+
+A unique constraint on material and site ensures that each material has a single inventory record per site.
+
+**2. Inventory Transactions**
+
+Maintains a record of inventory movements.
+
+Key fields include:
+
+- Inventory ID
+- Transaction type
+- Quantity
+- Reference number
+- Notes
+- Transaction date
+- Created timestamp
+
+Supported transaction types:
+
+- `stock_in`
+- `stock_out`
+- `transfer_in`
+- `transfer_out`
+
+Stock availability is calculated using the quantity on hand minus the reserved quantity. Stock-out and transfer operations validate available stock before processing.
 
 Database schema changes are managed through Alembic migrations.
 
@@ -442,15 +521,22 @@ The interface follows a light dashboard design with responsive layouts, clear vi
 - [x] Workforce management interface.
 - [x] Materials directory.
 - [x] Add Material interface.
+- [x] Material details and edit interfaces.
+- [x] Inventory database models and migration.
+- [x] Inventory API endpoints and service layer.
+- [x] Inventory dashboard.
+- [x] Stock-in and stock-out functionality.
+- [x] Inter-site stock transfer functionality.
+- [x] Inventory movement history.
+- [x] Low-stock identification and reorder recommendations.
 - [x] Frontend and backend API integration for implemented modules.
 
 ### In Progress
 
-- [ ] Material details and edit pages.
 - [ ] Materials loading performance improvements.
-- [ ] Inventory quantity and movement tracking.
 - [ ] Workforce attendance management.
 - [ ] Dashboard enhancements.
+- [ ] Inventory testing and further refinements.
 
 ### Planned
 
@@ -471,9 +557,11 @@ The interface follows a light dashboard design with responsive layouts, clear vi
 
 The initial application foundation has been established, including the frontend, backend, PostgreSQL database integration and CRUD functionality for the Projects, Sites, Tasks, Employees and Materials modules.
 
-The executive dashboard and calendar-based schedule are also implemented.
+The executive dashboard, calendar-based schedule and Inventory Management module are also implemented.
 
-Further development is focused on completing the existing modules, expanding construction-specific functionality and introducing intelligent analytics.
+Inventory functionality includes site-specific stock tracking, stock-in, stock-out, inter-site transfers, movement history and reorder recommendations.
+
+Further development is focused on improving existing modules, expanding construction-specific functionality and introducing intelligent analytics.
 
 Features identified as planned or in progress are not yet production-ready.
 
