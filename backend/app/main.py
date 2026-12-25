@@ -9,6 +9,7 @@ from backend.app.api.site import router as site_router
 from backend.app.api.task import router as task_router
 from backend.app.api.employee import router as employee_router
 from backend.app.api.materials import router as material_router
+from backend.app.api.inventory import router as inventory_router
 
 app = FastAPI(
     title="SiteLink API",
@@ -33,6 +34,7 @@ app.include_router(site_router, prefix="/api/v1")
 app.include_router(task_router, prefix="/api/v1")
 app.include_router(employee_router, prefix="/api/v1")
 app.include_router(material_router, prefix="/api/v1")
+app.include_router(inventory_router, prefix="/api/v1")
 
 @app.get("/")
 def root():

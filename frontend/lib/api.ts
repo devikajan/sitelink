@@ -362,3 +362,109 @@ export async function deleteMaterial(
     method: "DELETE",
   });
 }
+
+
+
+// ---------------- INVENTORY TYPES ----------------
+
+export interface Inventory {
+  id: string;
+  material_id: string;
+  site_id: string;
+  quantity_on_hand: number;
+  reserved_quantity: number;
+  storage_location: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InventoryTransaction {
+  id: string;
+  inventory_id: string;
+  transaction_type:
+    | "stock_in"
+    | "stock_out"
+    | "transfer_in"
+    | "transfer_out";
+  quantity: number;
+  reference_number: string | null;
+  notes: string | null;
+  transaction_date: string;
+  created_at: string;
+}
+
+export interface StockInRequest {
+  material_id: string;
+  site_id: string;
+  quantity: number;
+  reference_number?: string;
+  notes?: string;
+}
+
+export interface StockOutRequest {
+  inventory_id: string;
+  quantity: number;
+  reference_number?: string;
+  notes?: string;
+}
+
+export interface StockTransferRequest {
+  source_inventory_id: string;
+  destination_site_id: string;
+  quantity: number;
+  reference_number?: string;
+  notes?: string;
+}
+
+export interface StockTransferResponse {
+  source: Inventory;
+  destination: Inventory;
+}
+
+
+// ---------------- INVENTORY API ----------------
+
+export async function getInventory(): Promise<Inventory[]> {
+  return apiRequest<Inventory[]>("/inventory/");
+}
+
+export async function getInventoryItem(
+  inventoryId: string
+): Promise<Inventory> {
+  return apiRequest<Inventory>(`/inventory/${inventoryId}`);
+}
+
+export async function stockIn(
+  data: StockInRequest
+): Promise<Inventory> {
+  return apiRequest<Inventory>("/inventory/stock-in", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function stockOut(
+  data: StockOutRequest
+): Promise<Inventory> {
+  return apiRequest<Inventory>("/inventory/stock-out", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function transferStock(
+  data: StockTransferRequest
+): Promise<StockTransferResponse> {
+  return apiRequest<StockTransferResponse>("/inventory/transfer", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function getInventoryTransactions(
+  inventoryId: string
+): Promise<InventoryTransaction[]> {
+  return apiRequest<InventoryTransaction[]>(
+    `/inventory/${inventoryId}/transactions`
+  );
+}

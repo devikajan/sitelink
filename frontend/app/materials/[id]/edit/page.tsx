@@ -1,7 +1,14 @@
 
 "use client";
 
-import { useEffect, useState, FormEvent } from "react";
+import {
+  Suspense,
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -42,10 +49,10 @@ const units = [
   "Metres",
 ];
 
-export default function EditMaterialPage() {
-  const params = useParams();
+function EditMaterialContent() {
+  const params = useParams<{ id: string }>();
   const router = useRouter();
-  const materialId = params.id as string;
+  const materialId = params.id;
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -99,7 +106,7 @@ export default function EditMaterialPage() {
   }, [materialId]);
 
   function handleChange(
-    e: React.ChangeEvent<
+    e: ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
     >
   ) {
@@ -134,7 +141,9 @@ export default function EditMaterialPage() {
       unitCost < 0 ||
       reorderLevel < 0
     ) {
-      setError("Unit cost and reorder level must be valid non-negative numbers.");
+      setError(
+        "Unit cost and reorder level must be valid non-negative numbers."
+      );
       return;
     }
 
@@ -184,9 +193,11 @@ export default function EditMaterialPage() {
           <h2 className="font-bold text-red-700">
             Material not found
           </h2>
+
           <p className="mt-2 text-sm text-slate-500">
             {error || "The requested material could not be loaded."}
           </p>
+
           <Link
             href="/materials"
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#C96A2B]"
@@ -202,8 +213,6 @@ export default function EditMaterialPage() {
   return (
     <main className="min-h-screen bg-[#F4F6F8] p-5 md:p-8">
       <div className="mx-auto max-w-4xl">
-
-        {/* Back Navigation */}
         <Link
           href={`/materials/${materialId}`}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-[#C96A2B]"
@@ -212,7 +221,6 @@ export default function EditMaterialPage() {
           Back to Material Details
         </Link>
 
-        {/* Page Header */}
         <div className="mt-6">
           <p className="text-sm font-semibold tracking-wide text-[#C96A2B]">
             MATERIAL MANAGEMENT
@@ -227,12 +235,10 @@ export default function EditMaterialPage() {
           </p>
         </div>
 
-        {/* Form */}
         <form
           onSubmit={handleSubmit}
           className="mt-7 space-y-7 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-8"
         >
-          {/* Basic Information */}
           <section>
             <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-50 text-[#C96A2B]">
@@ -250,7 +256,6 @@ export default function EditMaterialPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-
               <FormField label="Material Code *">
                 <input
                   name="material_code"
@@ -284,15 +289,19 @@ export default function EditMaterialPage() {
                   className="form-input"
                 >
                   <option value="">Select category</option>
+
                   {categories.map((category) => (
                     <option key={category} value={category}>
                       {category}
                     </option>
                   ))}
 
-                  {!categories.includes(form.category) && form.category && (
-                    <option value={form.category}>{form.category}</option>
-                  )}
+                  {!categories.includes(form.category) &&
+                    form.category && (
+                      <option value={form.category}>
+                        {form.category}
+                      </option>
+                    )}
                 </select>
               </FormField>
 
@@ -305,6 +314,7 @@ export default function EditMaterialPage() {
                   className="form-input"
                 >
                   <option value="">Select unit</option>
+
                   {units.map((unit) => (
                     <option key={unit} value={unit}>
                       {unit}
@@ -316,11 +326,9 @@ export default function EditMaterialPage() {
                   )}
                 </select>
               </FormField>
-
             </div>
           </section>
 
-          {/* Cost and Reorder Information */}
           <section>
             <div className="mb-5 border-b border-slate-100 pb-4">
               <h2 className="font-bold text-[#142B45]">
@@ -332,7 +340,6 @@ export default function EditMaterialPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-
               <FormField label="Unit Cost (₹) *">
                 <input
                   type="number"
@@ -358,11 +365,9 @@ export default function EditMaterialPage() {
                   className="form-input"
                 />
               </FormField>
-
             </div>
           </section>
 
-          {/* Description */}
           <section>
             <div className="mb-4 border-b border-slate-100 pb-4">
               <h2 className="font-bold text-[#142B45]">
@@ -380,7 +385,6 @@ export default function EditMaterialPage() {
             />
           </section>
 
-          {/* Status */}
           <section>
             <div className="mb-4 border-b border-slate-100 pb-4">
               <h2 className="font-bold text-[#142B45]">
@@ -402,16 +406,13 @@ export default function EditMaterialPage() {
             </FormField>
           </section>
 
-          {/* Error */}
           {error && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
               {error}
             </div>
           )}
 
-          {/* Actions */}
           <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-6 sm:flex-row">
-
             <Link
               href={`/materials/${materialId}`}
               className="rounded-lg border border-slate-200 px-5 py-2.5 text-center text-sm font-semibold text-slate-600 hover:bg-slate-50"
@@ -427,7 +428,6 @@ export default function EditMaterialPage() {
               <Save size={17} />
               {saving ? "Saving Changes..." : "Save Changes"}
             </button>
-
           </div>
         </form>
 
@@ -464,7 +464,7 @@ function FormField({
   children,
 }: {
   label: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <div>
@@ -473,5 +473,19 @@ function FormField({
       </label>
       {children}
     </div>
+  );
+}
+
+export default function EditMaterialPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center">
+          Loading material...
+        </main>
+      }
+    >
+      <EditMaterialContent />
+    </Suspense>
   );
 }

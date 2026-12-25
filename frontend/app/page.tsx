@@ -12,6 +12,7 @@ import {
   CalendarDays,
   Users,
   Package,
+  Boxes,
   Wallet,
   ShieldCheck,
   FileText,
@@ -43,7 +44,8 @@ const navigation = [
   { name: "Sites", icon: MapPin, href: "/sites" },
   { name: "Tasks & Schedule", icon: CalendarDays, href: "/tasks" },
   { name: "Workforce", icon: Users, href: "/workforce" },
-  { name: "Materials", icon: Package, href: null },
+  { name: "Materials", icon: Package, href: "/materials" },
+  { name: "Inventory", icon: Boxes, href: "/inventory" },
   { name: "Finance", icon: Wallet, href: null },
   { name: "Safety", icon: ShieldCheck, href: null },
   { name: "Documents", icon: FileText, href: null },
@@ -194,7 +196,7 @@ export default function Home() {
     {
       label: "Add Material",
       icon: Package,
-      href: null,
+      href: "/materials/new",
     },
   ];
 

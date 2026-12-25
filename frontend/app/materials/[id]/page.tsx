@@ -1,7 +1,6 @@
 
 "use client";
-
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -19,8 +18,8 @@ import {
 
 import { getMaterial, deleteMaterial, Material } from "@/lib/api";
 
-export default function MaterialDetailsPage() {
-  const params = useParams();
+function MaterialDetailsContent() {
+const params = useParams();
   const router = useRouter();
   const materialId = params.id as string;
 
@@ -292,5 +291,18 @@ function InfoCard({
         {value}
       </p>
     </div>
+  );
+}
+export default function MaterialDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center">
+          Loading material details...
+        </main>
+      }
+    >
+      <MaterialDetailsContent />
+    </Suspense>
   );
 }
