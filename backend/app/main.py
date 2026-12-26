@@ -10,6 +10,7 @@ from backend.app.api.task import router as task_router
 from backend.app.api.employee import router as employee_router
 from backend.app.api.materials import router as material_router
 from backend.app.api.inventory import router as inventory_router
+from backend.app.core.config import settings
 
 app = FastAPI(
     title="SiteLink API",
@@ -21,6 +22,11 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        *(
+            [settings.FRONTEND_URL.rstrip("/")]
+            if settings.FRONTEND_URL
+            else []
+        ),
     ],
     allow_credentials=True,
     allow_methods=["*"],

@@ -9,8 +9,15 @@ from backend.app.core.config import settings
 from backend.app.core.database import Base
 
 # Import models so SQLAlchemy registers them with Base.metadata
-from backend.app.models import Project, Site, Task, Employee
-
+from backend.app.models import (
+    Project,
+    Site,
+    Task,
+    Employee,
+    Material,
+    Inventory,
+    InventoryTransaction,
+)
 
 config = context.config
 
